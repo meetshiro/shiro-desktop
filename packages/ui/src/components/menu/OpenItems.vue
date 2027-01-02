@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useBesideAllowed } from '../../composables/phoneNav'
+import { useBesideAllowed, useTabsAllowed } from '../../composables/phoneNav'
 import { AppWindow, ArrowRight, Columns2, ExternalLink } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -27,6 +27,8 @@ const platform = usePlatform()
 const key = computed(() => tabKey(props.target))
 /** No pane beside the text on a phone. */
 const paneOk = useBesideAllowed()
+/** No tabs on a phone. */
+const tabsOk = useTabsAllowed()
 const beside = computed(() => paneOk.value && !props.noBeside && !!besideOf(key.value))
 const hint = computed(() => t('itemMenu.clickHint', { key: platform.mac ? '⌘' : 'Ctrl' }))
 /**
@@ -57,6 +59,7 @@ function openHere() {
     @select="openHere"
   />
   <MenuRow
+    v-if="tabsOk"
     :icon="ExternalLink"
     :label="t('itemMenu.openInNewTab')"
     :hint="hint"

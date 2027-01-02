@@ -1,7 +1,7 @@
 import { expect, test, type Browser } from '@playwright/test'
 
 // A phone has room for one text: nothing offers to open a pane beside it there, in the app or in a
-// browser (2027-01-02). A tablet keeps the pane.
+// browser, and no tabs (2027-01-02). A tablet keeps both.
 async function open(browser: Browser, width: number, height: number) {
   const context = await browser.newContext({
     viewport: { width, height },
@@ -36,6 +36,16 @@ test('a phone offers no pane beside the text', async ({ browser }) => {
   await page.waitForTimeout(600)
   await expect(page.getByRole('button', { name: 'Pin beside the text in Write' })).toHaveCount(0)
   await expect(page.getByRole('menuitem', { name: 'Pin beside the text in Write' })).toHaveCount(0)
+
+  // No tabs either: Open in new tab is not offered, and no tab row shows.
+  await page.goto('/#/p/sample/board')
+  await page.getByRole('button', { name: 'Options for The Ferry' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Open', exact: true })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Open in new tab' })).toHaveCount(0)
+  await page.getByRole('menuitem', { name: 'Open', exact: true }).click()
+  await expect(page.getByRole('textbox', { name: 'Scene title' })).toHaveValue('The Ferry')
+  await expect(page.getByTestId('desk-tabs')).toHaveCount(0)
+  await page.screenshot({ path: test.info().outputPath('phone-no-tabs.png') })
   await context.close()
 })
 
@@ -46,5 +56,9 @@ test('a tablet keeps the pane beside the text', async ({ browser }) => {
   await page.getByRole('button', { name: 'Scene options' }).click()
   await expect(page.getByRole('menuitem', { name: 'Open beside…' })).toBeVisible()
   await expect(page.getByRole('menuitem', { name: 'Keep this scene beside' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.goto('/#/p/sample/board')
+  await page.getByRole('button', { name: 'Options for The Ferry' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Open in new tab' })).toBeVisible()
   await context.close()
 })

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTabsAllowed } from '../../composables/phoneNav'
 import DropSpot from '../base/DropSpot.vue'
 import RichField from '../base/RichField.vue'
 import { dragTakes, fileDrag, takesImage } from '../../drop/fileDrag'
@@ -1708,6 +1709,8 @@ function onDropBook(e: DragEvent): boolean {
   }
   return true
 }
+/** No tabs on a phone. */
+const tabsOk = useTabsAllowed()
 </script>
 
 <template>
@@ -1970,7 +1973,7 @@ function onDropBook(e: DragEvent): boolean {
                       >{{ t('whiteboard.open') }}</DropdownMenuItem
                     >
                     <DropdownMenuItem
-                      v-if="tabOf(n)"
+                      v-if="tabOf(n) && tabsOk"
                       class="shiro-menu-item"
                       data-testid="menu-new-tab"
                       @select="desk.open(tabOf(n)!, { newTab: true })"

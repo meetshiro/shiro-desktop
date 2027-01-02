@@ -40,3 +40,9 @@ export function useBesideAllowed() {
   const phone = useMediaQuery(PHONE)
   return computed(() => !phone.value)
 }
+
+/**
+ * Whether tabs are offered. Not on a phone either: the tab row takes a line of the text, and ‹ and
+ * the book page already lead everywhere (2027-01-02). A tablet keeps them.
+ */
+export const useTabsAllowed = useBesideAllowed

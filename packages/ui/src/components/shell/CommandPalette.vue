@@ -458,34 +458,39 @@ const commands = computed<Item[]>(() => {
               run: () => void inLens(['write'], 'open-beside'),
             },
           ]),
-      {
-        id: 'new-tab',
-        group: 'commands',
-        label: t('tabs.new'),
-        keys: k('tab-new'),
-        run: () => ui.run('new-tab'),
-      },
-      {
-        id: 'open-tab',
-        group: 'commands',
-        label: t('tabs.openNew'),
-        keys: k('tab-find'),
-        run: () => ui.run('open-tab'),
-      },
-      {
-        id: 'close-tab',
-        group: 'commands',
-        label: t('tabs.closeTab'),
-        keys: k('tab-close'),
-        run: () => ui.run('close-tab'),
-      },
-      {
-        id: 'reopen-tab',
-        group: 'commands',
-        label: t('tabs.reopen'),
-        keys: k('tab-reopen'),
-        run: () => ui.run('reopen-tab'),
-      },
+      // No tabs on a phone.
+      ...(phone.value
+        ? []
+        : [
+            {
+              id: 'new-tab',
+              group: 'commands' as const,
+              label: t('tabs.new'),
+              keys: k('tab-new'),
+              run: () => ui.run('new-tab'),
+            },
+            {
+              id: 'open-tab',
+              group: 'commands' as const,
+              label: t('tabs.openNew'),
+              keys: k('tab-find'),
+              run: () => ui.run('open-tab'),
+            },
+            {
+              id: 'close-tab',
+              group: 'commands' as const,
+              label: t('tabs.closeTab'),
+              keys: k('tab-close'),
+              run: () => ui.run('close-tab'),
+            },
+            {
+              id: 'reopen-tab',
+              group: 'commands' as const,
+              label: t('tabs.reopen'),
+              keys: k('tab-reopen'),
+              run: () => ui.run('reopen-tab'),
+            },
+          ]),
       {
         id: 'continuous-book',
         group: 'commands',
@@ -1458,13 +1463,17 @@ function actionItems(item: Item, q: string): Item[] {
       icon: CornerDownLeft,
       run: item.run,
     },
-    {
-      id: 'act-tab',
-      group: 'actions',
-      label: t('palette.act.newTab'),
-      icon: PanelTop,
-      run: () => void tabs.open(key, { newTab: true }),
-    },
+    ...(phone.value
+      ? []
+      : [
+          {
+            id: 'act-tab',
+            group: 'actions' as const,
+            label: t('palette.act.newTab'),
+            icon: PanelTop,
+            run: () => void tabs.open(key, { newTab: true }),
+          },
+        ]),
     ...(phone.value
       ? []
       : [

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTabsAllowed } from '../../composables/phoneNav'
 import { ArrowRight, ExternalLink } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { usePlatform } from '../../platform'
@@ -10,6 +11,8 @@ defineProps<{ name: string }>()
 const emit = defineEmits<{ open: [newTab: boolean] }>()
 const { t } = useI18n()
 const platform = usePlatform()
+/** No tabs on a phone. */
+const tabsOk = useTabsAllowed()
 </script>
 
 <template>
@@ -20,6 +23,7 @@ const platform = usePlatform()
     @select="emit('open', false)"
   />
   <MenuRow
+    v-if="tabsOk"
     :icon="ExternalLink"
     :label="t('itemMenu.openInNewTab')"
     :hint="t('itemMenu.clickHint', { key: platform.mac ? '⌘' : 'Ctrl' })"

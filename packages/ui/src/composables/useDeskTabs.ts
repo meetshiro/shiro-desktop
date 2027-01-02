@@ -248,6 +248,8 @@ export function useDeskTabs() {
    * opening another tab keeps it, as in a browser.
    */
   function insert(key: string) {
+    // No tabs on a phone: what opens shows in place.
+    if (phone.value) return
     const list = saved()
     if (list.includes(key)) return
     const c = current.value
@@ -274,6 +276,7 @@ export function useDeskTabs() {
   }
   /** Opens a blank tab after the open one. */
   function openBlank() {
+    if (phone.value) return
     const key = blankTab()
     insert(key)
     return show(key)
@@ -322,6 +325,7 @@ export function useDeskTabs() {
   }
   /** Opens the last closed tab that is still there and not open again, after the lit one. */
   function reopen(): boolean {
+    if (phone.value) return false
     const list = project.value ? closedTabs[project.value] : undefined
     while (list?.length) {
       const key = list.pop()!

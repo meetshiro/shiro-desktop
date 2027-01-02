@@ -370,8 +370,9 @@ const suggestions = useStarters(
     <template v-if="(lens === 'write' || lens === 'world' || lens === 'research') && !blank" #crumb>
       <span id="lens-place" class="lens-place-slot" :class="{ keep: lens !== 'write' }" />
     </template>
-    <template v-if="tabs.tabs.value.length > 0" #tabs>
-      <DeskTabs :desk="!phone" />
+    <!-- No tabs on a phone: the row would take a line of the text. -->
+    <template v-if="tabs.tabs.value.length > 0 && !phone" #tabs>
+      <DeskTabs desk />
     </template>
     <!-- With AI's outline is asked on the setup sheet (AiSetupDialog), beside the chat: nothing
          of the book behind it until it is kept. -->
